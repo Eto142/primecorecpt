@@ -85,14 +85,14 @@
                      alt="PrimeCore Capitals"
                      width="140"
                      style="display:block; margin:0 auto; height:auto; border:0; max-width:140px;">
-                <p style="margin: 10px 0 0 0;
+                <!-- <p style="margin: 10px 0 0 0;
                            font-family: Arial, Helvetica, sans-serif;
                            font-size: 11px;
                            letter-spacing: 2.5px;
                            text-transform: uppercase;
                            color: rgba(255,255,255,0.65);">
                   Official Communication
-                </p>
+                </p> -->
               </td>
             </tr>
           </table>
