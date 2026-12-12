@@ -150,10 +150,9 @@
                                     {{-- Quill toolbar + editor --}}
                                     <div id="editor-container">{{ old('message') }}</div>
 
-                                    {{-- Hidden field submitted with the form --}}
+                                    {{-- Hidden field submitted with the form (no 'required' – JS validates) --}}
                                     <textarea name="message" id="message-hidden"
-                                              class="d-none @error('message') is-invalid @enderror"
-                                              required>{{ old('message') }}</textarea>
+                                              class="d-none @error('message') is-invalid @enderror">{{ old('message') }}</textarea>
                                     @error('message')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
                                     @enderror
@@ -261,27 +260,31 @@ document.addEventListener('DOMContentLoaded', function () {
     updateCounts();
 
     // ── 3. Sync Quill HTML → hidden textarea before submit ───────────
-    document.getElementById('email-form').addEventListener('formdata', function (e) {
-        // 'formdata' fires after submit; safest hook
-    });
-
     document.getElementById('email-form').addEventListener('submit', function (e) {
         const html = quill.root.innerHTML;
-        // Treat a truly empty editor as blank (Quill leaves a <p><br></p>)
-        hidden.value = (html === '<p><br></p>') ? '' : html;
 
-        // Basic client-side guard
-        if (hidden.value.trim() === '') {
+        // Quill always leaves at least <p><br></p> when empty
+        const isEmpty = html === '<p><br></p>' || quill.getText().trim() === '';
+
+        if (isEmpty) {
             e.preventDefault();
-            quill.root.style.border = '1px solid #dc3545';
+            quill.root.style.outline = '2px solid #dc3545';
             quill.root.focus();
             return;
         }
 
-        // Show loading spinner
+        // Clear any previous error outline
+        quill.root.style.outline = '';
+
+        // Populate hidden textarea so the form posts the HTML
+        hidden.value = html;
+
+        // Disable button AFTER the submit is committed (prevents double-send)
         const btn = document.getElementById('send-btn');
-        btn.disabled = true;
-        btn.querySelector('.spinner-border').classList.remove('d-none');
+        setTimeout(function () {
+            btn.disabled = true;
+            btn.querySelector('.spinner-border').classList.remove('d-none');
+        }, 0);
     });
 
     // ── 4. Live email preview ────────────────────────────────────────
