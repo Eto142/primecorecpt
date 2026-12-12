@@ -10,127 +10,70 @@
 <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
 <![endif]-->
 <style type="text/css">
-  /* Reset */
   body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
   table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
   img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
-  /* Outlook link fix */
   a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
 
   @media only screen and (max-width: 620px) {
-    .email-container { width: 100% !important; }
-    .fluid { max-width: 100% !important; height: auto !important; }
-    .stack-column, .stack-column-center { display: block !important; width: 100% !important; max-width: 100% !important; }
-    .pd-mobile { padding: 24px 16px !important; }
-    .hide-mobile { display: none !important; }
+    .email-wrap  { width: 100% !important; }
+    .pd-body     { padding: 28px 20px !important; }
+    .pd-footer   { padding: 20px !important; }
+    .logo-img    { width: 120px !important; }
+    .divider-bar { display: none !important; }
   }
 </style>
 </head>
 
-{{-- ═══════════════════════════════════════════════════════════
-     Preheader — visible in inbox preview, hidden in email body.
-     Keep it descriptive (not spammy) and pad it to ~100 chars
-     so Gmail doesn't pull in body text after it.
-════════════════════════════════════════════════════════════ --}}
-<body style="margin:0; padding:0; background-color:#f0f2f5; word-spacing:normal;">
+<body style="margin:0; padding:0; background-color:#f3f7ff; word-spacing:normal;">
 
-<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; color:#f0f2f5; line-height:1px;">
-  You have a new message from PrimeCore Capitals.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+{{-- ── Preheader (inbox snippet) – padded with zero-width joiners so Gmail ──
+     doesn't pull body text into the preview after it.                     --}}
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; color:#f3f7ff; line-height:1px;">
+  You have a new message from PrimeCore Capitals.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
 </div>
 
-{{-- ═══════════════════════════════════════════════════════════
-     Outer wrapper
-════════════════════════════════════════════════════════════ --}}
+{{-- ══════════════════════════════════════════════════════════════
+     OUTER WRAPPER
+══════════════════════════════════════════════════════════════ --}}
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
-       style="background-color:#f0f2f5;">
+       style="background-color:#f3f7ff;">
 <tr>
-  <td align="center" style="padding:32px 16px;">
+  <td align="center" style="padding: 36px 12px 36px 12px;">
 
-    {{-- ── Email shell (600px) ── --}}
-    <table class="email-container" role="presentation" cellspacing="0" cellpadding="0" border="0"
+    {{-- ─── Email card ─────────────────────────────────────────── --}}
+    <table class="email-wrap" role="presentation" cellspacing="0" cellpadding="0" border="0"
            style="max-width:600px; width:100%; background-color:#ffffff;
-                  border-radius:8px; overflow:hidden;
-                  box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+                  border-radius:12px; overflow:hidden;
+                  box-shadow:0 4px 24px rgba(54,83,167,0.10);">
 
-      {{-- ───────────── HEADER BAND ───────────── --}}
+      {{-- ═════════ HEADER ════════════════════════════════════════ --}}
       <tr>
-        <td style="background: linear-gradient(135deg, #0a1f44 0%, #1a3a6e 100%);
-                   padding:32px 40px; text-align:center;">
-          {{-- Logo --}}
-          <img src="{{ asset('layer_1.png') }}"
-               alt="PrimeCore Capitals"
-               width="150"
-               style="display:block; margin:0 auto 0 auto; height:auto; border:0; max-width:150px;">
-        </td>
-      </tr>
+        <td style="background-color:#3653a7; padding:0;">
 
-      {{-- ───────────── ACCENT STRIPE ───────────── --}}
-      <tr>
-        <td style="height:4px; background: linear-gradient(90deg, #c8a94e 0%, #e8c96a 50%, #c8a94e 100%);
-                   font-size:0; line-height:0;">&nbsp;</td>
-      </tr>
-
-      {{-- ───────────── BODY ───────────── --}}
-      <tr>
-        <td class="pd-mobile" style="padding:40px 44px 32px 44px;">
-
-          {{-- Subject heading --}}
-          <h1 style="margin:0 0 24px 0;
-                     font-family:Arial, Helvetica, sans-serif;
-                     font-size:22px; font-weight:700;
-                     color:#0a1f44; line-height:1.3;
-                     letter-spacing:-0.3px;">
-            {{ $subjectLine }}
-          </h1>
-
-          {{-- Divider --}}
+          {{-- top orange stripe --}}
           <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
             <tr>
-              <td style="height:1px; background-color:#e8ecf1; font-size:0; line-height:0; margin-bottom:24px;"></td>
+              <td style="height:5px; background-color:#ff782d; font-size:0; line-height:0;">&nbsp;</td>
             </tr>
           </table>
 
-          <div style="height:20px; font-size:20px; line-height:20px;">&nbsp;</div>
-
-          {{-- Greeting --}}
-          <p style="margin:0 0 20px 0;
-                    font-family:Arial, Helvetica, sans-serif;
-                    font-size:15px; line-height:1.7; color:#2d2d2d;">
-            Dear Valued Client,
-          </p>
-
-          {{-- Message body --}}
-          <div style="font-family:Arial, Helvetica, sans-serif;
-                      font-size:15px; line-height:1.8; color:#3a3a3a;
-                      margin-bottom:28px;">
-            {!! nl2br(e($bodyMessage)) !!}
-          </div>
-
-          <div style="height:16px; font-size:16px; line-height:16px;">&nbsp;</div>
-
-          {{-- Signature --}}
-          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
-                 style="border-top:1px solid #e8ecf1; padding-top:24px; margin-top:8px;">
+          {{-- logo + brand name row --}}
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
             <tr>
-              <td style="padding-top:24px;">
-                <p style="margin:0;
-                          font-family:Arial, Helvetica, sans-serif;
-                          font-size:14px; color:#555555; line-height:1.6;">
-                  Sincerely,
-                </p>
-                <p style="margin:4px 0 2px 0;
-                          font-family:Arial, Helvetica, sans-serif;
-                          font-size:15px; font-weight:700;
-                          color:#0a1f44; line-height:1.4;">
-                  PrimeCore Capitals Support Team
-                </p>
-                <p style="margin:0;
-                          font-family:Arial, Helvetica, sans-serif;
-                          font-size:13px; color:#888888;">
-                  <a href="mailto:support@PrimeCoreCpt.org"
-                     style="color:#c8a94e; text-decoration:none;">
-                    support@PrimeCoreCpt.org
-                  </a>
+              <td align="center" style="padding: 28px 32px 24px 32px;">
+                <img class="logo-img"
+                     src="{{ asset('layer_1.png') }}"
+                     alt="PrimeCore Capitals"
+                     width="140"
+                     style="display:block; margin:0 auto; height:auto; border:0; max-width:140px;">
+                <p style="margin: 10px 0 0 0;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size: 11px;
+                           letter-spacing: 2.5px;
+                           text-transform: uppercase;
+                           color: rgba(255,255,255,0.65);">
+                  Official Communication
                 </p>
               </td>
             </tr>
@@ -139,46 +82,152 @@
         </td>
       </tr>
 
-      {{-- ───────────── FOOTER ───────────── --}}
+      {{-- ═════════ SUBJECT BANNER ════════════════════════════════ --}}
       <tr>
-        <td style="background-color:#f7f8fa; border-top:1px solid #e8ecf1;
-                   padding:24px 44px; text-align:center;">
+        <td style="background-color:#252831; padding: 18px 36px;">
+          <p style="margin:0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: #ffffff;
+                    line-height: 1.4;
+                    letter-spacing: -0.2px;">
+            {{ $subjectLine }}
+          </p>
+        </td>
+      </tr>
 
-          {{-- Legal notice --}}
-          <p style="margin:0 0 10px 0;
-                    font-family:Arial, Helvetica, sans-serif;
-                    font-size:12px; color:#888888; line-height:1.6;">
-            This email was sent to you because you have an account with PrimeCore Capitals.<br>
-            If you did not expect this message, please disregard it or contact our support team.
+      {{-- ═════════ BODY ══════════════════════════════════════════ --}}
+      <tr>
+        <td class="pd-body" style="padding: 36px 36px 28px 36px;">
+
+          {{-- greeting --}}
+          <p style="margin: 0 0 18px 0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 15px; color: #252831; line-height: 1.6;">
+            Dear Valued Client,
           </p>
 
-          {{-- Divider --}}
+          {{-- orange rule --}}
           <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
-            <tr><td style="height:1px; background-color:#e0e0e0; font-size:0; line-height:0;"></td></tr>
+            <tr>
+              <td style="height:3px; width:48px; background-color:#ff782d;
+                         font-size:0; line-height:0; border-radius:2px;">&nbsp;</td>
+              <td style="font-size:0; line-height:0;">&nbsp;</td>
+            </tr>
           </table>
-          <div style="height:12px; font-size:12px; line-height:12px;">&nbsp;</div>
 
-          {{-- Copyright --}}
+          <div style="height:20px; font-size:20px; line-height:20px;">&nbsp;</div>
+
+          {{-- message content --}}
+          <div style="font-family: Arial, Helvetica, sans-serif;
+                      font-size: 15px; line-height: 1.8; color: #3a3a3a;
+                      margin-bottom: 32px;">
+            {!! nl2br(e($bodyMessage)) !!}
+          </div>
+
+          {{-- CTA box --}}
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+                 style="background-color:#f3f7ff; border-radius:8px;
+                        border-left:4px solid #3653a7; margin-bottom:32px;">
+            <tr>
+              <td style="padding:16px 20px;">
+                <p style="margin:0;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size:13px; color:#3653a7; font-weight:700;
+                           text-transform:uppercase; letter-spacing:0.8px;
+                           margin-bottom:4px;">
+                  Need help?
+                </p>
+                <p style="margin:0;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size:13px; color:#555555; line-height:1.6;">
+                  Reply to this email or contact us at
+                  <a href="mailto:support@PrimeCoreCpt.org"
+                     style="color:#ff782d; text-decoration:none; font-weight:600;">
+                    support@PrimeCoreCpt.org
+                  </a>
+                </p>
+              </td>
+            </tr>
+          </table>
+
+          {{-- signature --}}
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+                 style="border-top:1px solid #e9e9ea;">
+            <tr>
+              <td style="padding-top:24px;">
+                <p style="margin:0 0 2px 0;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size:14px; color:#666666; line-height:1.5;">
+                  Sincerely,
+                </p>
+                <p style="margin:0;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size:15px; font-weight:700; color:#3653a7;">
+                  PrimeCore Capitals Support Team
+                </p>
+              </td>
+            </tr>
+          </table>
+
+        </td>
+      </tr>
+
+      {{-- ═════════ FOOTER ════════════════════════════════════════ --}}
+      <tr>
+        <td class="pd-footer"
+            style="background-color:#252831; padding:24px 36px; text-align:center;">
+
+          <p style="margin: 0 0 10px 0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px; color: rgba(255,255,255,0.55);
+                    line-height: 1.6;">
+            This email was sent to you because you hold an account with PrimeCore Capitals.<br>
+            If you did not expect this message, please contact our support team.
+          </p>
+
+          {{-- footer divider --}}
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+            <tr>
+              <td style="height:1px; background-color:rgba(255,255,255,0.1);
+                         font-size:0; line-height:0;"></td>
+            </tr>
+          </table>
+          <div style="height:14px; font-size:14px; line-height:14px;">&nbsp;</div>
+
+          {{-- brand name + copyright --}}
           <p style="margin:0;
-                    font-family:Arial, Helvetica, sans-serif;
-                    font-size:11px; color:#aaaaaa; line-height:1.5;">
-            &copy; {{ date('Y') }} PrimeCore Capitals. All rights reserved.<br>
-            PrimeCore Capitals &bull; support@PrimeCoreCpt.org
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px; font-weight:700; color:#ff782d;
+                    letter-spacing:1px; text-transform:uppercase;
+                    margin-bottom:4px;">
+            PrimeCore Capitals
+          </p>
+          <p style="margin:0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 11px; color: rgba(255,255,255,0.35);">
+            &copy; {{ date('Y') }} PrimeCore Capitals. All rights reserved.
           </p>
 
         </td>
       </tr>
 
-    </table>
-    {{-- end email shell --}}
+      {{-- bottom orange stripe --}}
+      <tr>
+        <td style="height:5px; background-color:#ff782d; font-size:0; line-height:0;">&nbsp;</td>
+      </tr>
 
-    {{-- Bottom spacer text — anti-spam signal (real humans put this) --}}
-    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+    </table>
+    {{-- end card --}}
+
+    {{-- below-card address line (CAN-SPAM) --}}
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0"
            style="max-width:600px; width:100%;">
       <tr>
-        <td style="padding:16px 0; text-align:center;
+        <td style="padding:14px 0; text-align:center;
                    font-family:Arial, Helvetica, sans-serif;
-                   font-size:11px; color:#aaaaaa;">
+                   font-size:11px; color:#8e9bbd;">
           PrimeCore Capitals &bull; support@PrimeCoreCpt.org
         </td>
       </tr>
