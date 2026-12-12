@@ -186,7 +186,7 @@
                 <p style="margin:0 0 2px 0;
                            font-family: Arial, Helvetica, sans-serif;
                            font-size:14px; color:#666666; line-height:1.5;">
-                  Sincerely,
+                  Kind regards,
                 </p>
                 <p style="margin:0;
                            font-family: Arial, Helvetica, sans-serif;
