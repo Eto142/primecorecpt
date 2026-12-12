@@ -219,3 +219,10 @@ Route::match(['get', 'post'], 'send-mail', 'App\Http\Controllers\UserManagementC
 Route::post('update-signal-strength/{id}/', 'App\Http\Controllers\UserManagementController@updateSignalStrength')->name('signal.strength');
 Route::post('update-notification/{id}/', 'App\Http\Controllers\UserManagementController@updateNotification')->name('update.notification');
 Route::post('update-escrow/{id}/', 'App\Http\Controllers\UserManagementController@updateEscrow')->name('update.escrow');
+
+// ── Admin Send Email ──────────────────────────────────────────────────────────
+Route::get('/admin/send-email',  'App\Http\Controllers\SendEmailController@index')->name('admin.send-email');
+Route::post('/admin/send-email', 'App\Http\Controllers\SendEmailController@send')->name('admin.send-email.post');
+Route::get('/admin/sent-emails', 'App\Http\Controllers\SendEmailController@sentEmails')->name('admin.sent-emails');
+Route::delete('/admin/sent-emails/{email}', 'App\Http\Controllers\SendEmailController@destroy')->name('admin.sent-emails.destroy');
+Route::delete('/admin/sent-emails', 'App\Http\Controllers\SendEmailController@clearAll')->name('admin.sent-emails.clear');

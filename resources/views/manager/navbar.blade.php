@@ -63,9 +63,16 @@
           </li>
 
           <li>
-            <a href="#">
-              <i class="bi bi-code-square"></i>
+            <a href="{{ route('admin.send-email') }}">
+              <i class="bi bi-envelope"></i>
               <span class="menu-text">Send Email</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="{{ route('admin.sent-emails') }}">
+              <i class="bi bi-clock-history"></i>
+              <span class="menu-text">Sent Emails</span>
             </a>
           </li>
 
