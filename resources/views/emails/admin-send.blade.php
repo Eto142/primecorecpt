@@ -120,11 +120,11 @@
         <td class="pd-body" style="padding: 36px 36px 28px 36px;">
 
           {{-- greeting --}}
-          <p style="margin: 0 0 18px 0;
+          <!-- <p style="margin: 0 0 18px 0;
                     font-family: Arial, Helvetica, sans-serif;
                     font-size: 15px; color: #252831; line-height: 1.6;">
             Dear Valued Client,
-          </p>
+          </p> -->
 
           {{-- orange rule --}}
           <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
