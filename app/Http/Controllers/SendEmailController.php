@@ -11,10 +11,26 @@ class SendEmailController extends Controller
 {
     /**
      * Show the compose email form.
+     * Accepts an optional ?to= query param to pre-fill the recipient.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('manager.send_email');
+        $to = $request->query('to');
+        return view('manager.send_email', compact('to'));
+    }
+
+    /**
+     * Look up a user by ID and open the compose page with their email pre-filled.
+     */
+    public function composeForUser($id)
+    {
+        $user = \DB::table('users')->where('id', $id)->first();
+
+        if (! $user) {
+            abort(404);
+        }
+
+        return redirect()->route('admin.send-email', ['to' => $user->email]);
     }
 
     /**

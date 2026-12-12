@@ -202,7 +202,6 @@ Route::get('/send-mail', 'App\Http\Controllers\UserManagementController@sendTest
 Route::get('/send-mail/{id}/', 'App\Http\Controllers\UserManagementController@sendMail');
 Route::post('/send-user-email', 'App\Http\Controllers\UserManagementController@sendUserEmail');
 Route::get('/delete/{id}', 'App\Http\Controllers\UserManagementController@deleteUser');
-Route::get('send-user-mail/{id}', 'App\Http\Controllers\UserManagementController@sendUserMail');
 Route::get('update_wallet', 'App\Http\Controllers\UserManagementController@updateWallet')->name('update.wallet');
 Route::post('admin_update_wallet', 'App\Http\Controllers\UserManagementController@saveWallet')->name('admin.save.wallet');
 Route::post('/update-signal', 'App\Http\Controllers\UserManagementController@updateSignal')->name('update-signal');
@@ -226,3 +225,6 @@ Route::post('/admin/send-email', 'App\Http\Controllers\SendEmailController@send'
 Route::get('/admin/sent-emails', 'App\Http\Controllers\SendEmailController@sentEmails')->name('admin.sent-emails');
 Route::delete('/admin/sent-emails/{email}', 'App\Http\Controllers\SendEmailController@destroy')->name('admin.sent-emails.destroy');
 Route::delete('/admin/sent-emails', 'App\Http\Controllers\SendEmailController@clearAll')->name('admin.sent-emails.clear');
+
+// send-user-mail/{id} → new rich compose page, recipient pre-filled
+Route::get('send-user-mail/{id}', 'App\Http\Controllers\SendEmailController@composeForUser');

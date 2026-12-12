@@ -113,7 +113,7 @@
                                         <span class="input-group-text bg-light">
                                             <i class="bi bi-person-fill text-secondary"></i>
                                         </span>
-                                        <input type="email" name="to" value="{{ old('to') }}" required
+                                        <input type="email" name="to" value="{{ old('to', $to ?? '') }}" required
                                                class="form-control @error('to') is-invalid @enderror"
                                                placeholder="recipient@example.com">
                                     </div>
