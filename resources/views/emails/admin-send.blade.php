@@ -15,6 +15,24 @@
   img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
   a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
 
+  /* ── Rich-text body styles (Quill output) ───────────── */
+  strong, b { font-weight: 700 !important; }
+  em, i     { font-style: italic !important; }
+  u         { text-decoration: underline !important; }
+  s         { text-decoration: line-through !important; }
+  h1 { font-size: 1.4em !important; margin: .6em 0 !important; }
+  h2 { font-size: 1.25em !important; margin: .5em 0 !important; }
+  h3 { font-size: 1.1em !important; margin: .4em 0 !important; }
+  ul, ol    { padding-left: 1.4em !important; margin: .4em 0 !important; }
+  li        { margin-bottom: .25em !important; }
+  a         { color: #ff782d !important; }
+  blockquote {
+      border-left: 4px solid #3653a7;
+      margin: .6em 0;
+      padding-left: 12px;
+      color: #555;
+  }
+
   @media only screen and (max-width: 620px) {
     .email-wrap  { width: 100% !important; }
     .pd-body     { padding: 28px 20px !important; }
@@ -119,11 +137,19 @@
 
           <div style="height:20px; font-size:20px; line-height:20px;">&nbsp;</div>
 
-          {{-- message content --}}
+          {{-- message content
+               $bodyMessage may be plain text (legacy) or HTML (rich editor).
+               We detect HTML by checking for a tag; plain text gets nl2br. --}}
           <div style="font-family: Arial, Helvetica, sans-serif;
                       font-size: 15px; line-height: 1.8; color: #3a3a3a;
                       margin-bottom: 32px;">
-            {!! nl2br(e($bodyMessage)) !!}
+            @if(strip_tags($bodyMessage) !== $bodyMessage)
+              {{-- HTML from rich editor – render directly --}}
+              {!! $bodyMessage !!}
+            @else
+              {{-- plain text – preserve line-breaks --}}
+              {!! nl2br(e($bodyMessage)) !!}
+            @endif
           </div>
 
           {{-- CTA box --}}
